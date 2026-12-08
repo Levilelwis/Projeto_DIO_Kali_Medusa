@@ -1,0 +1,24 @@
+# Comandos do laboratório DIO — executar somente na rede isolada
+# 1) Conferir IP do Kali (esperado: 192.168.77.10/24)
+ip -4 addr show
+
+# 2) Testar conectividade com Metasploitable 2 (192.168.77.20)
+ping -c 4 192.168.77.20
+
+# 3) Identificar serviços no alvo
+nmap -sV -p 21 192.168.77.20
+nmap -sV -p 22 192.168.77.20
+nmap -sV -p 80 192.168.77.20
+
+# 4) Verificar porta FTP e realizar conexão manual
+nc -vz 192.168.77.20 21
+ftp 192.168.77.20
+
+# 5) Sintaxe Medusa FTP com listas locais
+medusa -h 192.168.77.20 -U wordlists/usuarios.txt -P wordlists/senhas.txt -M ftp
+
+# 6) Consultar opções do módulo SMBNT
+medusa -M smbnt -q
+
+# Nota: a execução web-form e os resultados completos SMB não estão comprovados
+# no registro preservado. Não afirmar sucesso sem anexar a saída original.
